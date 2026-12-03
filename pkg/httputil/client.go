@@ -13,10 +13,10 @@ const DefaultTimeout = time.Second * 15
 func NewDefaultTransport() *http.Transport {
 	return &http.Transport{
 		Proxy: http.ProxyFromEnvironment,
-		Dial: (&net.Dialer{
+		DialContext: (&net.Dialer{
 			Timeout:   DefaultTimeout,
 			KeepAlive: 30 * time.Second,
-		}).Dial,
+		}).DialContext,
 		ForceAttemptHTTP2:     false, // never use HTTP/2
 		MaxIdleConns:          100,
 		IdleConnTimeout:       90 * time.Second,
